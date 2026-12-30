@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Authorization callback — Dimas Creator Reporting</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:60px auto;padding:0 20px;line-height:1.6;color:#182030;text-align:center}.badge{background:#ffbe3c;padding:4px 12px;border-radius:999px;font-weight:700;font-size:.85rem}</style></head><body><span class="badge">SANDBOX / DEMO</span><h1 id="t">Completing authorization…</h1><p id="m">Please wait. Do not share this page URL with anyone.</p><script>
+// PRODUCTION NOTE: exchange the authorization code for tokens on a server
+// using the client secret. Never put the client secret in this page.
+// This static demo only confirms receipt; it does not display/store the code.
+(function(){var q=new URLSearchParams(location.search);
+if(q.get('error')){document.getElementById('t').textContent='Authorization cancelled';document.getElementById('m').textContent='No access was granted. You can close this page.';}
+else if(q.get('code')){document.getElementById('t').textContent='Authorization received ✓';document.getElementById('m').textContent='In production this code is sent to our server to complete sign-in. You can close this page.';history.replaceState(null,'',location.pathname);}
+else{document.getElementById('t').textContent='No authorization code';document.getElementById('m').textContent='Start again from the Dimas Creator Reporting landing page.';}})();
+</script></body></html>
